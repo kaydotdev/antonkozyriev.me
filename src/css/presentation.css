@@ -202,6 +202,32 @@ body {
   outline: 2px solid var(--ember);
   outline-offset: 2px;
 }
+.cv .url,
+.cv .url:visited,
+.cv .url:hover,
+.cv .url:focus-visible {
+  color: var(--ember);
+  text-decoration: none;
+}
+.cv .url span {
+  position: relative;
+  padding-top: 1px;
+}
+.cv .url span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.cv .url:hover span::after,
+.cv .url:focus-visible span::after {
+  opacity: 1;
+}
 @media (prefers-reduced-motion: no-preference) {
   .cv .framework-attribution svg {
     transition: transform 0.2s;
